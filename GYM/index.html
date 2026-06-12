@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gymsoldiers| Weekly Workout Plan</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #ff4500; /* Neon Orange */
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-light: #f4f4f4;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #000;
+            padding: 1.5rem 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        header h1 span {
+            color: var(--primary-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 1rem;
+        }
+
+        nav button {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #333;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background-color: #333;
+        }
+
+        nav button.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .day-page {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .day-page.active {
+            display: block; /* Shown when active */
+        }
+
+        .day-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .day-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .day-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Exercise Cards */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exercise-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NEW: GIF Styling */
+        .exercise-gif {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            border: 1px solid #333;
+            background-color: #000;
+        }
+
+        .exercise-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .exercise-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-grow: 1; /* Pushes the sets/reps to the bottom */
+        }
+
+        .sets-reps {
+            margin-top: 1rem;
+            display: inline-block;
+            background-color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            align-self: flex-start;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Soldiers <span>Gym</span></h1>
+        <nav id="dayTabs">
+            <button class="active" onclick="openDay('monday')">Monday</button>
+            <button onclick="openDay('tuesday')">Tuesday</button>
+            <button onclick="openDay('wednesday')">Wednesday</button>
+            <button onclick="openDay('thursday')">Thursday</button>
+            <button onclick="openDay('friday')">Friday</button>
+            <button onclick="openDay('saturday')">Saturday</button>
+            <button onclick="openDay('sunday')">Sunday</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="monday" class="day-page active">
+            <div class="day-header">
+                <h2>Monday: Chest & Triceps</h2>
+                <p>Start the week strong with your upper body push routine.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Press.gif" alt="Chest Press" class="exercise-gif">
+                    <h3> Flat Dumbbell Press</h3>
+                    <p>Focus on a solid squeeze at the top of the movement.</p>
+                    <div class="sets-reps">4 Sets x 8-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Dumbbell-Press.gif" alt="Incline Press" class="exercise-gif">
+                    <h3>Incline Dumbell Press</h3>
+                    <p>Target the upper chest. Keep your shoulders pinned back.</p>
+                    <div class="sets-reps">3 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/High-Cable-Crossover.gif" alt="Lower Chest Cable" class="exercise-gif">
+                    <h3>Lower Chest with Cable</h3>
+                    <p>Pull downward to target the lower pectorals.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Pec-Deck-Fly.gif" alt="Pec Dec Fly" class="exercise-gif">
+                    <h3>Pec Dec Fly</h3>
+                    <p>Focus on the stretch and contraction. Don't go too heavy.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2022/02/V-bar-Pushdown.gif" alt="Cable Pushdown" class="exercise-gif">
+                    <h3>Cable Pushdown</h3>
+                    <p>Keep elbows locked at your sides for tricep isolation.</p>
+                    <div class="sets-reps">4 Sets x 12-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/High-Pulley-Overhead-Tricep-Extension.gif" alt="Overhead Tricep Extension" class="exercise-gif">
+                    <h3>Overhead Tricep Extension</h3>
+                    <p>Great for targeting the long head of the tricep.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Tricep-Kickback.gif" alt="Tricep Kickbacks" class="exercise-gif">
+                    <h3>Tricep Kickbacks</h3>
+                    <p>Use dumbbells or a cable. Pause at full extension.</p>
+                    <div class="sets-reps">3 Sets x 15 Reps</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tuesday" class="day-page">
+            <div class="day-header">
+                <h2>Tuesday: Back & Biceps</h2>
+                <p>Focus on pulling movements for a strong, wide back.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif" alt="Lat Pull Down" class="exercise-gif">
+                    <h3>Lat Pull Down</h3>
+                    <p>Pull the bar down to your upper chest. Squeeze your lats.</p>
+                    <div class="sets-reps">4 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/close-grip-cable-row.gif" alt="Seated Cable Row" class="exercise-gif">
+                    <h3>Seated Cable Row</h3>
+                    <p>Keep your back straight and pull towards your belly button.</p>
+                    <div class="sets-reps">3 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif" alt="Wide Grip Cable Row" class="exercise-gif">
+                    <h3>Wide Grip Cable Row</h3>
+                    <p>Flare elbows slightly to target the upper back and rear delts.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/hyperextension.gif" alt="Hyper Extensions" class="exercise-gif">
+                    <h3>Hyper Extensions</h3>
+                    <p>Strengthen the lower back. Squeeze glutes at the top.</p>
+                    <div class="sets-reps">3 Sets x 15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Curl.gif" alt="Bicep Curl" class="exercise-gif">
+                    <h3>Bicep Curl</h3>
+                    <p>Standard barbell or dumbbell curls. Avoid swinging.</p>
+                    <div class="sets-reps">4 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Preacher-Curl.gif" alt="Preacher Curl" class="exercise-gif">
+                    <h3>Preacher Curl</h3>
+                    <p>Isolate the biceps for maximum stretch and contraction.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Hammer-Curl.gif" alt="Hammer Curl" class="exercise-gif">
+                    <h3>Hammer Curl</h3>
+                    <p>Use a neutral grip to build the brachialis and forearms.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wednesday" class="day-page">
+            <div class="day-header">
+                <h2>Wednesday: Legs & Shoulders</h2>
+                <p>Build your lower body foundation and shoulder width.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif" alt="Machine Leg Press" class="exercise-gif">
+                    <h3>Machine Leg Press</h3>
+                    <p>Position feet shoulder-width apart. Do not lock knees.</p>
+                    <div class="sets-reps">4 Sets x 10-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif" alt="Leg Extensions" class="exercise-gif">
+                    <h3>Leg Extensions</h3>
+                    <p>Isolate the quads. Hold for a second at the top.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif" alt="Lay Down Leg Curl" class="exercise-gif">
+                    <h3>Lay Down Leg Curl</h3>
+                    <p>Keep your hips pressed into the pad to isolate hamstrings.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Seated-Calf-Raise.gif" alt="Seated Calf Raises" class="exercise-gif">
+                    <h3>Seated Calf Raises</h3>
+                    <p>Focus on a deep stretch and a high squeeze on the toes.</p>
+                    <div class="sets-reps">4 Sets x 15-20 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Shoulder-Press.gif" alt="Shoulder Machine Press" class="exercise-gif">
+                    <h3>Shoulder Machine Press (Overhead)</h3>
+                    <p>Keep your core braced and press smoothly overhead.</p>
+                    <div class="sets-reps">4 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif" alt="Lateral Raises" class="exercise-gif">
+                    <h3>Lateral Raises</h3>
+                    <p>Lead with the elbows to build the medial deltoids.</p>
+                    <div class="sets-reps">4 Sets x 15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Rear-Delt-Machine-Flys.gif" alt="Pec Dec Reversed" class="exercise-gif">
+                    <h3>Pec Dec Machine Reversed</h3>
+                    <p>Target the rear delts to keep shoulders healthy and balanced.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="thursday" class="day-page">
+            <div class="day-header">
+                <h2>Thursday: Chest & Triceps</h2>
+                <p>Second upper body push day of the week.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Chest-Press-Machine.gif" alt="Chest Press" class="exercise-gif">
+                    <h3>Chest Machine Press</h3>
+                    <p>Focus on a solid squeeze at the top of the movement.</p>
+                    <div class="sets-reps">4 Sets x 8-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Low-Cable-Crossover.gif" alt="Incline Press" class="exercise-gif">
+                    <h3>Incline Chest Press</h3>
+                    <p>Target the upper chest. Keep your shoulders pinned back.</p>
+                    <div class="sets-reps">3 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/High-Cable-Crossover.gif" alt="Lower Chest Cable" class="exercise-gif">
+                    <h3>Lower Chest with Cable</h3>
+                    <p>Pull downward to target the lower pectorals.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Pec-Deck-Fly.gif" alt="Pec Dec Fly" class="exercise-gif">
+                    <h3>Pec Dec Fly</h3>
+                    <p>Focus on the stretch and contraction. Don't go too heavy.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2022/02/V-bar-Pushdown.gif" alt="Cable Pushdown" class="exercise-gif">
+                    <h3>Cable Pushdown</h3>
+                    <p>Keep elbows locked at your sides for tricep isolation.</p>
+                    <div class="sets-reps">4 Sets x 12-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/High-Pulley-Overhead-Tricep-Extension.gif" alt="Overhead Tricep Extension" class="exercise-gif">
+                    <h3>Overhead Tricep Extension</h3>
+                    <p>Great for targeting the long head of the tricep.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Tricep-Kickback.gif" alt="Tricep Kickbacks" class="exercise-gif">
+                    <h3>Tricep Kickbacks</h3>
+                    <p>Use dumbbells or a cable. Pause at full extension.</p>
+                    <div class="sets-reps">3 Sets x 15 Reps</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="friday" class="day-page">
+            <div class="day-header">
+                <h2>Friday: Back & Biceps</h2>
+                <p>Second pull day of the week. Focus on the stretch and contraction.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif" alt="Lat Pull Down" class="exercise-gif">
+                    <h3>Lat Pull Down</h3>
+                    <p>Pull the bar down to your upper chest. Squeeze your lats.</p>
+                    <div class="sets-reps">4 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/close-grip-cable-row.gif" alt="Seated Cable Row" class="exercise-gif">
+                    <h3>Seated Cable Row</h3>
+                    <p>Keep your back straight and pull towards your belly button.</p>
+                    <div class="sets-reps">3 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif" alt="Wide Grip Cable Row" class="exercise-gif">
+                    <h3>Wide Grip Cable Row</h3>
+                    <p>Flare elbows slightly to target the upper back and rear delts.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/hyperextension.gif" alt="Hyper Extensions" class="exercise-gif">
+                    <h3>Hyper Extensions</h3>
+                    <p>Strengthen the lower back. Squeeze glutes at the top.</p>
+                    <div class="sets-reps">3 Sets x 15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Curl.gif" alt="Bicep Curl" class="exercise-gif">
+                    <h3>Bicep Curl</h3>
+                    <p>Standard barbell or dumbbell curls. Avoid swinging.</p>
+                    <div class="sets-reps">4 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Incline-Dumbbell-Curl.gif" alt="Preacher Curl" class="exercise-gif">
+                    <h3>Incline Bench Dumbbell Curl</h3>
+                    <p>Isolate the biceps for maximum stretch and contraction.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Hammer-Curl.gif" alt="Hammer Curl" class="exercise-gif">
+                    <h3>Hammer Curl</h3>
+                    <p>Use a neutral grip to build the brachialis and forearms.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="saturday" class="day-page">
+            <div class="day-header">
+                <h2>Saturday: Legs & Shoulders</h2>
+                <p>Finish the week strong with your second leg and shoulder session.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif" alt="Machine Leg Press" class="exercise-gif">
+                    <h3>Machine Leg Press</h3>
+                    <p>Position feet shoulder-width apart. Do not lock knees.</p>
+                    <div class="sets-reps">4 Sets x 10-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif" alt="Leg Extensions" class="exercise-gif">
+                    <h3>Leg Extensions</h3>
+                    <p>Isolate the quads. Hold for a second at the top.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif" alt="Lay Down Leg Curl" class="exercise-gif">
+                    <h3>Lay Down Leg Curl</h3>
+                    <p>Keep your hips pressed into the pad to isolate hamstrings.</p>
+                    <div class="sets-reps">3 Sets x 12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Seated-Calf-Raise.gif" alt="Seated Calf Raises" class="exercise-gif">
+                    <h3>Seated Calf Raises</h3>
+                    <p>Focus on a deep stretch and a high squeeze on the toes.</p>
+                    <div class="sets-reps">4 Sets x 15-20 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Shoulder-Press.gif" alt="Shoulder Machine Press" class="exercise-gif">
+                    <h3>Shoulder Machine Press (Overhead)</h3>
+                    <p>Keep your core braced and press smoothly overhead.</p>
+                    <div class="sets-reps">4 Sets x 10-12 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif" alt="Lateral Raises" class="exercise-gif">
+                    <h3>Lateral Raises</h3>
+                    <p>Lead with the elbows to build the medial deltoids.</p>
+                    <div class="sets-reps">4 Sets x 15 Reps</div>
+                </div>
+                <div class="exercise-card">
+                    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Face-Pull.gif" alt="Pec Dec Reversed" class="exercise-gif">
+                    <h3> Cable Face Pull</h3>
+                    <p>Target the rear delts to keep shoulders healthy and balanced.</p>
+                    <div class="sets-reps">3 Sets x 12-15 Reps</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sunday" class="day-page">
+            <div class="day-header">
+                <h2>Sunday: Complete Rest</h2>
+                <p>Time to grow. Hydrate and eat well.</p>
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-card" style="border-left-color: #4caf50;">
+                    <img src="https://placehold.co/400x250/1e1e1e/4caf50?text=Rest+Day" alt="Rest Day" class="exercise-gif">
+                    <h3>Rest & Recover</h3>
+                    <p>Muscles are torn in the gym, fed in the kitchen, and built in bed. Take today entirely off.</p>
+                    <div class="sets-reps" style="color: #4caf50;">100% Chill</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contact us - atulyogi59@gmail.com
+        </p>
+        <p>&copy; 2026 Soldiers Gym. Build Your Legacy.</p>
+        
+    </footer>
+
+    <script>
+        // JavaScript logic to switch between days
+        function openDay(dayId) {
+            // 1. Hide all elements with the class "day-page"
+            const pages = document.querySelectorAll('.day-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Remove the "active" class from all buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 3. Show the specific day that was clicked
+            document.getElementById(dayId).classList.add('active');
+
+            // 4. Highlight the button that was clicked
+            const clickedButton = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(dayId));
+            if(clickedButton) {
+                clickedButton.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
